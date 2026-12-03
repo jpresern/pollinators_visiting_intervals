@@ -1,4 +1,4 @@
-# Honeybee visit duration on apple flowers: data and code
+# Honey bee visit duration on apple flowers: data and code
 
 Data and analysis code for the manuscript *Video-recorded visit durations suggest that honey bees revisit apple flowers before they refill*
 (Prešern J., Bevk D.; [journal, year, DOI to be added]).
