@@ -2,6 +2,21 @@
 
 All notable changes to this repository are listed here. Versions follow semantic versioning.
 
+## [1.1.0] - 2026-12-03
+
+### Added
+- `analysis_recharge.py`: does visit duration level off with the time since the previous visit?
+  Models I5 (interval deciles), I6 (exponential recharge, time constant τ) and I7 (hyperbolic,
+  half-saturation K), with the data, covariates and random effects of Model I2, fitted by ML and
+  compared by AIC; τ and K estimated by profile likelihood; a model linear in the interval as a
+  no-saturation reference. Writes Figure 2 (`figure2_recharge.png`), `figure2_interval_deciles.csv`,
+  `recharge_model_comparison.csv` and `recharge_profile.csv`.
+- PyCharm run configuration *analysis_recharge*.
+
+### Changed
+- `run_all.py` also runs the recharge analysis; its output is appended to `results_summary.txt`.
+  All other outputs are unchanged.
+
 ## [1.0.1] - 2026-11-09
 
 ### Changed

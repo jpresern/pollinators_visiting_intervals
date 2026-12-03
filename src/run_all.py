@@ -8,6 +8,10 @@ Reads data/apple_flower_visits.xlsx (sheet "apple") and writes to results/:
     figure1_model_I3_effects.csv     Figure 1 effects in Model I3
     honeybee_interval_analysis.png   Figure 1 (right panel) + duration vs interval
     honeybee_duration_analysis.png   previous vs current duration, permutation null
+    figure2_recharge.png             Figure 2 interval deciles (I5), recharge fits (I6, I7)
+    figure2_interval_deciles.csv     Figure 2A adjusted effect of each interval decile
+    recharge_model_comparison.csv    log-likelihood and AIC of the interval forms, tau and K
+    recharge_profile.csv             Figure 2B profile likelihoods of tau and K
     results_summary.txt              full printed output
 
 Usage: python src/run_all.py [--data XLSX] [--sheet apple] [--outdir results]
@@ -23,6 +27,7 @@ import pandas as pd
 
 import analysis_durations as da
 import analysis_intervals as ia
+import analysis_recharge as ra
 from analysis_durations import pct_doubling, pct_unit, variance_components
 
 def effect(m, term):
@@ -98,6 +103,9 @@ def run(df, data_name, sheet, out):
         print(line(f"I3 {row['term']}", row))
     print("\nVariance components (log scale):")
     print(vc.round(3).to_string())
+
+    print("\n=== SHAPE OF THE INTERVAL EFFECT, RECHARGE (Models I5-I7) ===")
+    ra.analyse(df, out)
 
 
 class Tee:

@@ -101,3 +101,31 @@ I1        0.573   0.031  0.003     0.624  1200
 I2        0.526   0.032  0.023     0.614  1200
 I3        0.478   0.028  0.021     0.615  1200
 I4        0.633   0.023  0.000     0.627  1200
+
+=== SHAPE OF THE INTERVAL EFFECT, RECHARGE (Models I5-I7) ===
+honeybee: 1200 records, 168 bouts | previous interval median 271 s, max 9398 s | > 30 min: 104, > 1 h: 23, > 2 h: 2
+
+Model comparison (ML; AIC counts only the parameters added to the null model)
+             model      llf  extra_par     AIC  dAIC
+              null -1484.79          0 2969.58 24.80
+     I2 log-linear -1474.24          1 2950.48  5.70
+linear in interval -1471.72          1 2945.44  0.66
+        I5 deciles -1471.96          9 2961.93 17.15
+    I6 exponential -1470.39          2 2944.78  0.00
+     I7 hyperbolic -1470.42          2 2944.84  0.06
+I6: tau = 3409 s (56.8 min), 95% profile CI 1069 – inf s; full recharge vs D -> 0: +130.3% [+69.9, +212.3], p = 7.8e-08
+I7: K = 5266 s (87.8 min), 95% profile CI 800 – inf s; full recharge vs D -> 0: +277.3% [+132.3, +512.8], p = 8e-08
+I6: half of the maximum effect after tau ln 2 = 39.4 min (lower bound 12.3 min)
+
+Model I5, adjusted interval deciles vs decile 1:
+   1       0 –    30 s    +0.0% [+0.0, +0.0]
+   2      30 –    72 s    +2.6% [-17.1, +27.0]  p = 0.81
+   3      72 –   130 s    +8.6% [-11.8, +33.8]  p = 0.44
+   4     130 –   196 s   +18.0% [-4.5, +46.0]  p = 0.13
+   5     196 –   271 s   +13.0% [-8.5, +39.4]  p = 0.26
+   6     271 –   390 s    +7.0% [-13.2, +31.7]  p = 0.53
+   7     390 –   571 s   +15.5% [-6.5, +42.7]  p = 0.18
+   8     571 –   835 s   +27.3% [+2.5, +58.1]  p = 0.029
+   9     835 –  1608 s   +32.6% [+6.8, +64.7]  p = 0.011
+  10    1608 –  9398 s   +55.4% [+24.4, +94.2]  p = 0.0001
+-> results/figure2_recharge.png

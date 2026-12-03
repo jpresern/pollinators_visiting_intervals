@@ -1,13 +1,14 @@
 # Honeybee visit duration on apple flowers: data and code
 
-Data and analysis code for the manuscript *Pollination of apple orchards: effect of previous pollinator visit*
+Data and analysis code for the manuscript *Video-recorded visit durations suggest that honey bees revisit apple flowers before they refill*
 (Prešern J., Bevk D.; [journal, year, DOI to be added]).
 
 Flower visits by honeybees and wild pollinators were video-recorded in an apple orchard
 (Agricultural Institute of Slovenia, Lukovica; 2017 and 2018) and scored in BORIS.
 The code tests whether the duration of a honeybee visit depends on the duration of the
 preceding visit and on the time since the preceding visit (inter-visit interval),
-using linear mixed models.
+using linear mixed models, and whether the duration levels off with the interval, as expected
+if flowers refill between visits (recharge models with a profiled time constant).
 
 ## Contents
 
@@ -18,7 +19,8 @@ data/
 src/
   analysis_durations.py             previous duration -> current duration (Models D1-D3, Table 3)
   analysis_intervals.py             previous interval -> current duration (Models I1-I4, Tables 4-5, Figure 1)
-  run_all.py                        reproduces all tables and Figure 1 in one run
+  analysis_recharge.py              does duration level off with the interval? (Models I5-I7, Figure 2)
+  run_all.py                        reproduces all tables and figures in one run
   diagnostics.py                    normality checks of residuals and random effects (Q-Q plots)
 results/                            output of run_all.py and diagnostics.py (regenerated on every run)
 requirements.txt                    Python packages, versions used to verify the results
@@ -40,7 +42,8 @@ The scripts can be started from any folder; all paths are relative to the reposi
 Each script also accepts `--data`, `--sheet` and `--outdir` (see `--help`).
 
 In PyCharm, open the repository folder and pick one of the shared run configurations
-(`.idea/runConfigurations/`): *run_all*, *diagnostics*, *analysis_durations* or *analysis_intervals*.
+(`.idea/runConfigurations/`): *run_all*, *diagnostics*, *analysis_durations*, *analysis_intervals*
+or *analysis_recharge*.
 They use the project interpreter, which needs the packages in `requirements.txt`.
 
 | Manuscript item | Produced by | Output file |
@@ -50,12 +53,21 @@ They use the project interpreter, which needs the packages in `requirements.txt`
 | Table 4, previous interval (I1, I2, I4) | `run_all.py` | `results/table4_previous_interval.csv` |
 | Table 5, variance components | `run_all.py` | `results/table5_variance_components.csv` |
 | Figure 1, effects in Model I3 | `run_all.py` | `results/figure1_model_I3_effects.csv`, `results/honeybee_interval_analysis.png` |
+| Table 1 models I5-I7, Results "Visit duration does not level off" | `run_all.py` | `results/recharge_model_comparison.csv` |
+| Figure 2A, adjusted interval deciles (I5) with fitted curves | `run_all.py` | `results/figure2_interval_deciles.csv`, `results/figure2_recharge.png` |
+| Figure 2B, profile likelihoods of τ (I6) and K (I7) | `run_all.py` | `results/recharge_profile.csv`, `results/figure2_recharge.png` |
 | Q-Q check (Methods), limitations (Discussion) | `diagnostics.py` | `results/model_diagnostics.png` |
 | All numbers quoted in the text | `run_all.py` | `results/results_summary.txt` |
 
 In the `.csv` files, `beta` is the model coefficient with its 95% Wald interval (`beta_lo`, `beta_hi`),
 and `pct` is the corresponding percentage change in visit duration (`pct_lo`, `pct_hi`):
 per doubling for log-transformed predictors, 100 × (2^β − 1); per 1 SD or sun vs shade for the others, 100 × (e^β − 1).
+
+Models I5-I7 keep the data, covariates and random effects of Model I2 and are fitted by maximum
+likelihood, so that log-likelihoods (`llf`) and AIC are comparable. The recharge time constant τ
+(I6, 1 − exp(−Δ/τ)) and the half-saturation interval K (I7, Δ/(Δ + K)) are profiled over 61 values
+from 5 s to 30,000 s; their 95% profile-likelihood intervals (`*_lo_s`, `*_hi_s`) are the values within
+1.92 log-likelihood units of the maximum, and `inf` means the interval is open at the end of the grid.
 
 ## Data
 
