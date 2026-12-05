@@ -113,4 +113,8 @@ A visit bout may include more than one individual; bees were not marked.
 
 ## Citation
 
-If you use these data or code, please cite the article above. [Zenodo DOI to be added]
+If you use these data or code, please cite the article above and the archived data and code:
+
+Prešern J., Bevk D. Honey bee visit duration on apple flowers: data and code. Zenodo. https://doi.org/10.5281/zenodo.24112864
+
+This concept DOI always resolves to the latest version; each release also has its own version DOI (listed on the Zenodo record).
