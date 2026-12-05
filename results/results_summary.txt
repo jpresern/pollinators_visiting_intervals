@@ -71,7 +71,8 @@ log_prev_dur        -0.029    0.033  -0.885  0.376  -0.094   0.035
 Group Var            0.478    0.184                               
 flower Var           0.028    0.038                               
 visit Var            0.021    0.051                               
--> results/honeybee_interval_analysis.png
+-> results/figure1_interval.png
+-> results/figure1_interval.eps
 
 === MANUSCRIPT SUMMARY (% change, 95% CI, p) ===
 D1 previous duration x2: +1.8% [-2.2, +6.0], p = 0.38
@@ -129,3 +130,4 @@ Model I5, adjusted interval deciles vs decile 1:
    9     835 –  1608 s   +32.6% [+6.8, +64.7]  p = 0.011
   10    1608 –  9398 s   +55.4% [+24.4, +94.2]  p = 0.0001
 -> results/figure2_recharge.png
+-> results/figure2_recharge.eps

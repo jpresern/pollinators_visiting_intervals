@@ -2,6 +2,16 @@
 
 All notable changes to this repository are listed here. Versions follow semantic versioning.
 
+## [1.3.0] - 2026-12-05
+
+### Changed
+- Fig. 1 and Fig. 2 are drawn in the journal format (174 mm wide, Arial 8 pt, no titles, panels a and b,
+  symbols and line styles that do not rely on colour, no transparency) and saved as `.png` (300 dpi,
+  for the manuscript file) and `.eps` (vector, for upload).
+- Fig. 1 is renamed from `honeybee_interval_analysis.png` to `figure1_interval.png` / `.eps`.
+- Shared figure helpers (`JOURNAL_RC`, `panel_label`, `save_figure`) are in `analysis_durations.py`.
+- All numerical outputs are unchanged.
+
 ## [1.2.0] - 2026-12-05
 
 ### Changed

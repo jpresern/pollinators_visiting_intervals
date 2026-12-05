@@ -27,7 +27,8 @@ import matplotlib
 import matplotlib.pyplot as plt
 
 import analysis_intervals as ia
-from analysis_durations import INK, MUTED, GRID, SURF, BLUE, parse_args, pct_unit, style
+from analysis_durations import (MM, J_INK, J_GREY, J_LIGHT, J_BLUE, JOURNAL_RC, panel_label, parse_args,
+                                pct_unit, save_figure)
 
 matplotlib.use("Agg")
 
@@ -144,50 +145,43 @@ def analyse(df, outdir, subject="honeybee"):
     comp.to_csv(outdir / "recharge_model_comparison.csv", index=False)
     prof.to_csv(outdir / "recharge_profile.csv", index=False)
     dec.to_csv(outdir / "figure2_interval_deciles.csv", index=False)
-    plot(d, dec, prof, fits["I2 log-linear"][0], b6, outdir / "figure2_recharge.png")
+    plot(d, dec, prof, fits["I2 log-linear"][0], b6, outdir / "figure2_recharge.png")   # .png and .eps
     return comp
 
 
 def plot(d, dec, prof, m2, best, path):
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(12.5, 5), facecolor=SURF)
-    for ax in (a1, a2):
-        style(ax)
-        ax.grid(color=GRID, lw=0.8, zorder=0)
+    """Fig. 2: a, decile effects (I5) with the I2 and I6 curves; b, profiles of tau (I6) and D0 (I7)."""
+    with plt.rc_context(JOURNAL_RC):
+        fig, (a1, a2) = plt.subplots(1, 2, figsize=(174 * MM, 72 * MM))
 
-    # a: decile effects with the fitted curves, all relative to the median of the shortest decile
-    x0 = dec.median_s.iloc[0]
-    a1.errorbar(dec.median_s, dec.pct, yerr=[dec.pct - dec.pct_lo, dec.pct_hi - dec.pct],
-                fmt="o", color=INK, ms=6, capsize=3, zorder=4, label="interval deciles (model I5)")
-    xs = np.geomspace(d["previous interval"].min(), d["previous interval"].max(), 300)
-    b = m2.params["log_int"]
-    a1.plot(xs, 100 * (np.exp(b * np.log(xs / x0)) - 1), color=MUTED, lw=1.5, ls="--",
-            label="log-linear (model I2)")
-    a1.plot(xs, 100 * (np.exp(best.beta * (exponential(xs, best.value_s) - exponential(x0, best.value_s))) - 1),
-            color=BLUE, lw=2, label=f"exponential recharge (model I6), τ = {best.value_s / 60:.0f} min")
-    a1.set_xscale("log")
-    a1.set_xlabel("Previous interval (s)", color=INK)
-    a1.set_ylabel("Change in duration vs shortest decile (%)", color=INK)
-    a1.legend(frameon=False, fontsize=9)
-    a1.set_title("a", color=INK, loc="left", fontsize=13, fontweight="bold")
+        # a: all curves relative to the median interval of the shortest decile
+        x0 = dec.median_s.iloc[0]
+        a1.errorbar(dec.median_s, dec.pct, yerr=[dec.pct - dec.pct_lo, dec.pct_hi - dec.pct],
+                    fmt="o", color=J_INK, ms=3.5, capsize=2, lw=0.8, zorder=4, label="Interval deciles (I5)")
+        xs = np.geomspace(d["previous interval"].min(), d["previous interval"].max(), 300)
+        b = m2.params["log_int"]
+        a1.plot(xs, 100 * (np.exp(b * np.log(xs / x0)) - 1), color=J_GREY, lw=1, ls="--", label="Log-linear (I2)")
+        a1.plot(xs, 100 * (np.exp(best.beta * (exponential(xs, best.value_s) - exponential(x0, best.value_s))) - 1),
+                color=J_BLUE, lw=1.3, label=f"Exponential recharge (I6), τ = {best.value_s / 60:.0f} min")
+        a1.axhline(0, color=J_LIGHT, lw=0.6, zorder=1)
+        a1.set(xscale="log", xlabel="Previous interval (s)", ylabel="Change in duration (%)")
+        a1.legend(frameon=False, loc="upper left")
 
-    # b: profile likelihoods of tau and of the Boltzmann midpoint D0
-    for name, col, ls, lab in (("I6", BLUE, "-", "exponential, model I6 (τ)"),
-                               ("I7", MUTED, "--", "Boltzmann, model I7 (midpoint Δ₀)")):
-        q = profile_curve(prof[prof.model == name])
-        a2.plot(q.value_s, q.llf - prof[prof.model == name].llf.max(), color=col, lw=2, ls=ls, label=lab)
-    a2.axhline(-1.92, color=MUTED, lw=1, ls=":")
-    a2.text(GRID_TAU[0], -1.8, "95% CI", color=MUTED, fontsize=9)
-    a2.set_xscale("log")
-    a2.set_ylim(-10, 0.5)
-    a2.set_xlabel("Time constant τ / midpoint Δ₀ (s)", color=INK)
-    a2.set_ylabel("Profile log-likelihood (relative to maximum)", color=INK)
-    a2.legend(frameon=False, fontsize=9)
-    a2.set_title("b", color=INK, loc="left", fontsize=13, fontweight="bold")
+        # b: profile likelihoods of tau and of the Boltzmann midpoint D0 (best width for each D0)
+        for name, col, ls, lab in (("I6", J_BLUE, "-", r"Exponential (I6): $\tau$"),
+                                   ("I7", J_GREY, "--", r"Boltzmann (I7): $\Delta_0$")):
+            q = profile_curve(prof[prof.model == name])
+            a2.plot(q.value_s, q.llf - q.llf.max(), color=col, lw=1.3, ls=ls, label=lab)
+        a2.axhline(-1.92, color=J_INK, lw=0.7, ls=":")
+        a2.text(GRID_TAU[0], -1.75, "95% CI", fontsize=7)
+        a2.set(xscale="log", ylim=(-10, 0.5), xlabel=r"$\tau$ or $\Delta_0$ (s)",
+               ylabel="Profile log-likelihood (relative)")
+        a2.legend(frameon=False, loc="lower right")
 
-    fig.tight_layout()
-    fig.savefig(path, dpi=150)
-    plt.close(fig)
-    print(f"-> {path}")
+        fig.tight_layout(w_pad=2, rect=(0, 0, 1, 0.95))
+        panel_label(a1, "a")
+        panel_label(a2, "b")
+        save_figure(fig, path)
 
 
 if __name__ == "__main__":

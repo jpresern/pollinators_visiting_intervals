@@ -1,6 +1,6 @@
 """Does the previous interval affect the current duration within a visit bout?
 
-Models I1-I4 (manuscript Tables 4-5) and Figure 1 (right panel: Model I3).
+Models I1-I4 (manuscript Tables IV-V) and Fig. 1 (figure1_interval.png / .eps; panel b: Model I3).
 A "visit" in the code is a visit bout (visit_ID).
 
 Usage: python src/analysis_intervals.py [--data XLSX] [--sheet apple] [--subject honeybee]
@@ -15,8 +15,8 @@ from scipy import stats
 import matplotlib
 import matplotlib.pyplot as plt
 
-from analysis_durations import (MIN_PAIRS, INK, MUTED, GRID, SURF, BLUE, check_positive,
-                                format_vc, parse_args, pct_doubling, pct_unit, style)
+from analysis_durations import (MIN_PAIRS, MM, J_INK, J_GREY, J_LIGHT, J_BLUE, JOURNAL_RC, check_positive,
+                                format_vc, panel_label, parse_args, pct_doubling, pct_unit, save_figure)
 
 matplotlib.use("Agg")
 
@@ -130,65 +130,44 @@ FIGURE_TERMS = [("log_int_within", "Previous interval ×2, within bout", True),
 
 
 def plot(d, m, subject, path):
+    """Fig. 1: a, duration vs previous interval; b, effects in Model I3. Writes path .png and .eps."""
+    with plt.rc_context(JOURNAL_RC):
+        fig, (a1, a2) = plt.subplots(1, 2, figsize=(174 * MM, 72 * MM), gridspec_kw={"width_ratios": [1, 1.05]})
 
+        # a: visits (opaque light grey, EPS has no transparency) and medians per interval bin
+        rng = np.random.default_rng(0)
+        a1.scatter(d["previous interval"], d["duration"] + rng.uniform(-0.0125, 0.0125, len(d)),
+                   s=5, color=J_LIGHT, lw=0, zorder=3)
+        bins = np.geomspace(d["previous interval"].min(), d["previous interval"].max(), 11)
+        g = d.groupby(pd.cut(d["previous interval"], bins), observed=True)
+        mid = np.sqrt(bins[:-1] * bins[1:])[: len(g)]
+        med = g["duration"].median().to_numpy()
+        keep = g.size().to_numpy() >= 10
+        a1.plot(mid[keep], med[keep], color=J_INK, lw=1.2, marker="o", ms=3.5, zorder=4)
+        a1.set(xscale="log", yscale="log", xlabel="Previous interval (s)", ylabel="Current duration (s)")
 
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(12.5, 5.4), facecolor=SURF,
-                                 gridspec_kw={"width_ratios": [1.1, 1]})
-    for ax in (a1, a2):
-        style(ax)
+        # b: effects in Model I3; squares = interval terms, circles = other terms; filled = p < 0.05
+        ci = m.conf_int()
+        ys = np.arange(len(FIGURE_TERMS))[::-1]
+        for y, (t, lab, focus) in zip(ys, FIGURE_TERMS):
+            f = pct_doubling if "log_" in t else pct_unit
+            b, lo, hi = f(m.params[t]), f(ci.loc[t, 0]), f(ci.loc[t, 1])
+            sig = m.pvalues[t] < 0.05
+            col = J_BLUE if focus else J_INK
+            a2.plot([lo, hi], [y, y], color=col, lw=1, zorder=3)
+            a2.plot(b, y, "s" if focus else "o", ms=4.5, color=col if sig else "white",
+                    markeredgecolor=col, mew=1, zorder=4)
+        a2.axvline(0, color=J_GREY, lw=0.6, ls="--", zorder=2)
+        a2.set_yticks(ys, [lab for _, lab, _ in FIGURE_TERMS])
+        a2.set_xlabel("Change in current duration (%) with 95% CI")
 
-    # left: scatter + medians per interval bin
-    rng = np.random.default_rng(0)
-    a1.grid(color=GRID, lw=0.8, zorder=0)
-    a1.scatter(d["previous interval"], d["duration"] + rng.uniform(-0.0125, 0.0125, len(d)),
-               s=14, color=BLUE, alpha=0.35, edgecolor=SURF, lw=0.4, zorder=3)
-    bins = np.geomspace(d["previous interval"].min(), d["previous interval"].max(), 11)
-    g = d.groupby(pd.cut(d["previous interval"], bins), observed=True)
-    mid = np.sqrt(bins[:-1] * bins[1:])[: len(g)]
-    med = g["duration"].median().to_numpy()
-    keep = g.size().to_numpy() >= 10
-    a1.plot(mid[keep], med[keep], color=INK, lw=2, marker="o", ms=6, zorder=4)
-    a1.text(mid[keep][-1], med[keep][-1] * 1.25, "median\nper bin", color=INK,
-            fontsize=9, ha="right", va="bottom")
-    a1.set(xscale="log", yscale="log")
-    a1.set_xlabel("Previous interval (s)", color=INK)
-    a1.set_ylabel("Current duration (s)", color=INK)
-    a1.set_title(f"Duration vs previous interval, n = {len(d)}", color=INK, loc="left", fontsize=11)
-
-    # right: effects in Model I3 as % change; blue = interval terms, dark grey filled =
-    # other terms with p < 0.05, light grey open = not significant
-    DARK, LIGHT = "#52514e", "#c3c2b7"
-    ci = m.conf_int()
-    ys = np.arange(len(FIGURE_TERMS))[::-1]
-    for y, (t, lab, focus) in zip(ys, FIGURE_TERMS):
-        f = pct_doubling if "log_" in t else pct_unit
-        b, lo, hi = f(m.params[t]), f(ci.loc[t, 0]), f(ci.loc[t, 1])
-        sig = m.pvalues[t] < 0.05
-        col = BLUE if focus else (DARK if sig else LIGHT)
-        a2.plot([lo, hi], [y, y], color=col, lw=2, zorder=3)
-        a2.plot(b, y, "o", ms=8, color=col if sig else SURF, markeredgecolor=col, mew=1.5, zorder=4)
-        if sig:   # value label: right of the CI, or above the dot for negative effects
-            if b < 0:
-                a2.text(b, y + 0.28, f"{b:+.1f}%", color=DARK, fontsize=9, ha="center", va="bottom")
-            else:
-                a2.text(hi + 1, y, f"{b:+.1f}%", color=INK if focus else DARK, fontsize=9, va="center")
-    a2.axvline(0, color=MUTED, lw=1, ls="--", zorder=2)
-    a2.set_yticks(ys, [lab for _, lab, _ in FIGURE_TERMS], color=INK)
-    for tick, (_, _, focus) in zip(a2.get_yticklabels(), FIGURE_TERMS):
-        tick.set_fontweight("bold" if focus else "normal")
-    a2.grid(axis="x", color=GRID, lw=0.8, zorder=0)
-    a2.set_xlabel("Change in current duration (%), 95% CI", color=INK)
-    a2.set_title("Adjusted model I3\nblue: interval terms · filled: p < 0.05 · open: n.s.",
-                 color=INK, loc="left", fontsize=10)
-
-    fig.suptitle(f"{subject.capitalize()}: does the previous interval affect the current duration?",
-                 color=INK, x=0.01, ha="left", fontsize=13)
-    fig.tight_layout()
-    fig.savefig(path, dpi=150)
-    plt.close(fig)
-    print(f"-> {path}")
+        fig.tight_layout(w_pad=2, rect=(0, 0, 1, 0.95))
+        panel_label(a1, "a")
+        panel_label(a2, "b")
+        save_figure(fig, path)
 
 
 if __name__ == "__main__":
     args, df = parse_args(__doc__, subject=True)
-    analyse(df, args.subject, args.outdir / f"{args.subject.replace(' ', '_')}_interval_analysis.png")
+    name = "figure1_interval" if args.subject == "honeybee" else f"{args.subject.replace(' ', '_')}_interval"
+    analyse(df, args.subject, args.outdir / f"{name}.png")

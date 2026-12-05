@@ -6,9 +6,9 @@ Reads data/apple_flower_visits.xlsx (sheet "apple") and writes to results/:
     table4_previous_interval.csv     Table IV  Models I1, I2, I4
     table5_variance_components.csv   Table V   random-effect variances, all models
     figure1_model_I3_effects.csv     Fig. 1   effects in Model I3
-    honeybee_interval_analysis.png   Fig. 1a-b
+    figure1_interval.png / .eps      Fig. 1   (png for the manuscript file, eps for upload)
     honeybee_duration_analysis.png   previous vs current duration, permutation null
-    figure2_recharge.png             Fig. 2   interval deciles (I5), recharge fits (I6, I7)
+    figure2_recharge.png / .eps      Fig. 2   interval deciles (I5), recharge fits (I6, I7)
     figure2_interval_deciles.csv     Fig. 2a  adjusted effect of each interval decile
     recharge_model_comparison.csv    log-likelihood and AIC of the interval forms, tau and D0
     recharge_profile.csv             Fig. 2b  profile likelihoods of tau (I6) and D0 (I7)
@@ -75,7 +75,7 @@ def run(df, data_name, sheet, out):
     pd.DataFrame(t3).to_csv(out / "table3_previous_duration.csv", index=False)
 
     print("\n=== PREVIOUS INTERVAL (Models I1-I4) ===")
-    m = ia.analyse(df, "honeybee", out / "honeybee_interval_analysis.png")
+    m = ia.analyse(df, "honeybee", out / "figure1_interval.png")
     n = int(m["I1"].nobs)
     t4 = [{"model": "I1", "term": "log_int", **effect(m["I1"], "log_int"), "n": n},
           {"model": "I2", "term": "log_int", **effect(m["I2"], "log_int"), "n": n}]

@@ -35,6 +35,35 @@ INK, MUTED, GRID, SURF, BLUE = "#0b0b0b", "#52514e", "#e4e3df", "#fcfcfb", "#2a7
 
 # ---------- shared helpers ----------
 
+# manuscript figures (Fig. 1, Fig. 2): journal format, 174 mm wide, Arial 8 pt, no titles,
+# panels a / b, symbols and line styles that do not rely on colour, no transparency (EPS)
+MM = 1 / 25.4
+J_INK, J_GREY, J_LIGHT, J_BLUE = "#000000", "#595959", "#bdbdbd", "#1f5fa8"
+JOURNAL_RC = {"font.family": "Arial", "font.size": 8, "axes.labelsize": 8,
+              "xtick.labelsize": 7.5, "ytick.labelsize": 7.5, "legend.fontsize": 7.5,
+              "axes.linewidth": 0.6, "xtick.major.width": 0.6, "ytick.major.width": 0.6,
+              "axes.spines.top": False, "axes.spines.right": False,
+              "mathtext.fontset": "custom", "mathtext.rm": "Arial", "mathtext.it": "Arial:italic",
+              "ps.fonttype": 42}
+
+
+def panel_label(ax, s):
+    """Panel letter at the left edge of the panel including its tick labels (call after tight_layout)."""
+    fig = ax.figure
+    fig.canvas.draw()
+    x0 = ax.get_tightbbox().transformed(fig.transFigure.inverted()).x0
+    fig.text(x0, ax.get_position().y1 + 0.02, s, fontsize=10, fontweight="bold", va="bottom", ha="left")
+
+
+def save_figure(fig, path):
+    """Manuscript figure: <name>.png (300 dpi, for the manuscript file) and <name>.eps (vector, for upload)."""
+    path = Path(path)
+    for ext, kw in ((".png", {"dpi": 300}), (".eps", {})):
+        fig.savefig(path.with_suffix(ext), **kw)
+        print(f"-> {path.with_suffix(ext)}")
+    plt.close(fig)
+
+
 def pct_doubling(b):
     """log-log slope -> % change in duration per doubling of the predictor"""
     return 100 * (2 ** b - 1)

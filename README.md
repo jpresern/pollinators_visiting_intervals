@@ -52,12 +52,15 @@ They use the project interpreter, which needs the packages in `requirements.txt`
 | Table III, previous duration (D1-D3, Spearman, permutation test) | `run_all.py` | `results/table3_previous_duration.csv` |
 | Table IV, previous interval (I1, I2, I4) | `run_all.py` | `results/table4_previous_interval.csv` |
 | Table V, variance components | `run_all.py` | `results/table5_variance_components.csv` |
-| Fig. 1, effects in Model I3 | `run_all.py` | `results/figure1_model_I3_effects.csv`, `results/honeybee_interval_analysis.png` |
+| Fig. 1, duration vs interval and effects in Model I3 | `run_all.py` | `results/figure1_model_I3_effects.csv`, `results/figure1_interval.png`, `.eps` |
 | Table I models I5-I7, Results "Visit duration does not level off" | `run_all.py` | `results/recharge_model_comparison.csv` |
-| Fig. 2a, adjusted interval deciles (I5) with fitted curves | `run_all.py` | `results/figure2_interval_deciles.csv`, `results/figure2_recharge.png` |
-| Fig. 2b, profile likelihoods of τ (I6) and of the midpoint Δ₀ (I7) | `run_all.py` | `results/recharge_profile.csv`, `results/figure2_recharge.png` |
+| Fig. 2a, adjusted interval deciles (I5) with fitted curves | `run_all.py` | `results/figure2_interval_deciles.csv`, `results/figure2_recharge.png`, `.eps` |
+| Fig. 2b, profile likelihoods of τ (I6) and of the midpoint Δ₀ (I7) | `run_all.py` | `results/recharge_profile.csv`, `results/figure2_recharge.png`, `.eps` |
 | Q-Q check (Methods), limitations (Discussion) | `diagnostics.py` | `results/model_diagnostics.png` |
 | All numbers quoted in the text | `run_all.py` | `results/results_summary.txt` |
+
+Fig. 1 and Fig. 2 are written in the journal format (174 mm wide, Arial 8 pt, no titles, panels a and b):
+the `.png` (300 dpi) is for the manuscript file and the `.eps` (vector) for upload.
 
 In the `.csv` files, `beta` is the model coefficient with its 95% Wald interval (`beta_lo`, `beta_hi`),
 and `pct` is the corresponding percentage change in visit duration (`pct_lo`, `pct_hi`):
