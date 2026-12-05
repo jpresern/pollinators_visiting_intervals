@@ -2,6 +2,17 @@
 
 All notable changes to this repository are listed here. Versions follow semantic versioning.
 
+## [1.2.0] - 2026-12-05
+
+### Changed
+- Model I7 is now a Boltzmann (sigmoid) recharge, 1 / (1 + exp(−(Δ − Δ₀)/w)), which allows a lag
+  before the flower refills, instead of the hyperbolic Δ/(Δ + K). The midpoint Δ₀ and width w are
+  profiled on a two-dimensional grid; the profile of Δ₀ replaces that of K in Fig. 2b.
+- `recharge_model_comparison.csv` and `recharge_profile.csv` have the I7 columns `D0_*` and `width_s`
+  instead of `K_*`; `figure2_recharge.png` panels are labelled a and b.
+- Table and figure numbers in the README and `run_all.py` follow the manuscript (Table I-V, Fig. 1-2).
+- All other outputs are unchanged.
+
 ## [1.1.0] - 2026-12-03
 
 ### Added

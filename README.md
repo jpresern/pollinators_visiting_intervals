@@ -17,9 +17,9 @@ data/
   apple_flower_visits.xlsx          scored flower visits with weather and visit-bout variables
   LICENSE.md                        data licence (CC BY 4.0)
 src/
-  analysis_durations.py             previous duration -> current duration (Models D1-D3, Table 3)
-  analysis_intervals.py             previous interval -> current duration (Models I1-I4, Tables 4-5, Figure 1)
-  analysis_recharge.py              does duration level off with the interval? (Models I5-I7, Figure 2)
+  analysis_durations.py             previous duration -> current duration (Models D1-D3, Table III)
+  analysis_intervals.py             previous interval -> current duration (Models I1-I4, Tables IV-V, Fig. 1)
+  analysis_recharge.py              does duration level off with the interval? (Models I5-I7, Fig. 2)
   run_all.py                        reproduces all tables and figures in one run
   diagnostics.py                    normality checks of residuals and random effects (Q-Q plots)
 results/                            output of run_all.py and diagnostics.py (regenerated on every run)
@@ -48,14 +48,14 @@ They use the project interpreter, which needs the packages in `requirements.txt`
 
 | Manuscript item | Produced by | Output file |
 |---|---|---|
-| Table 2, records and bouts per taxon | `run_all.py` | `results/table2_pollinators.csv` |
-| Table 3, previous duration (D1-D3, Spearman, permutation test) | `run_all.py` | `results/table3_previous_duration.csv` |
-| Table 4, previous interval (I1, I2, I4) | `run_all.py` | `results/table4_previous_interval.csv` |
-| Table 5, variance components | `run_all.py` | `results/table5_variance_components.csv` |
-| Figure 1, effects in Model I3 | `run_all.py` | `results/figure1_model_I3_effects.csv`, `results/honeybee_interval_analysis.png` |
-| Table 1 models I5-I7, Results "Visit duration does not level off" | `run_all.py` | `results/recharge_model_comparison.csv` |
-| Figure 2A, adjusted interval deciles (I5) with fitted curves | `run_all.py` | `results/figure2_interval_deciles.csv`, `results/figure2_recharge.png` |
-| Figure 2B, profile likelihoods of τ (I6) and K (I7) | `run_all.py` | `results/recharge_profile.csv`, `results/figure2_recharge.png` |
+| Table II, records and bouts per taxon | `run_all.py` | `results/table2_pollinators.csv` |
+| Table III, previous duration (D1-D3, Spearman, permutation test) | `run_all.py` | `results/table3_previous_duration.csv` |
+| Table IV, previous interval (I1, I2, I4) | `run_all.py` | `results/table4_previous_interval.csv` |
+| Table V, variance components | `run_all.py` | `results/table5_variance_components.csv` |
+| Fig. 1, effects in Model I3 | `run_all.py` | `results/figure1_model_I3_effects.csv`, `results/honeybee_interval_analysis.png` |
+| Table I models I5-I7, Results "Visit duration does not level off" | `run_all.py` | `results/recharge_model_comparison.csv` |
+| Fig. 2a, adjusted interval deciles (I5) with fitted curves | `run_all.py` | `results/figure2_interval_deciles.csv`, `results/figure2_recharge.png` |
+| Fig. 2b, profile likelihoods of τ (I6) and of the midpoint Δ₀ (I7) | `run_all.py` | `results/recharge_profile.csv`, `results/figure2_recharge.png` |
 | Q-Q check (Methods), limitations (Discussion) | `diagnostics.py` | `results/model_diagnostics.png` |
 | All numbers quoted in the text | `run_all.py` | `results/results_summary.txt` |
 
@@ -65,9 +65,13 @@ per doubling for log-transformed predictors, 100 × (2^β − 1); per 1 SD or su
 
 Models I5-I7 keep the data, covariates and random effects of Model I2 and are fitted by maximum
 likelihood, so that log-likelihoods (`llf`) and AIC are comparable. The recharge time constant τ
-(I6, 1 − exp(−Δ/τ)) and the half-saturation interval K (I7, Δ/(Δ + K)) are profiled over 61 values
-from 5 s to 30,000 s; their 95% profile-likelihood intervals (`*_lo_s`, `*_hi_s`) are the values within
-1.92 log-likelihood units of the maximum, and `inf` means the interval is open at the end of the grid.
+(I6, 1 − exp(−Δ/τ)) is profiled over 61 values from 5 s to 30,000 s. Model I7 is a Boltzmann (sigmoid)
+recharge, 1 / (1 + exp(−(Δ − Δ₀)/w)), which allows a lag before the flower refills; its midpoint Δ₀
+(41 values, 10 s to 30,000 s) and width w (36 values, 5 s to 10⁶ s; a very wide sigmoid is linear in Δ)
+are profiled on a two-dimensional grid. The 95% profile-likelihood intervals (`*_lo_s`, `*_hi_s`) are
+the values within 1.92 log-likelihood units of the maximum (for Δ₀, maximised over w); an empty value
+or `inf` means the interval is open at that end of the grid. In `recharge_profile.csv`, `value_s` is τ
+or Δ₀ and `width_s` is w.
 
 ## Data
 
