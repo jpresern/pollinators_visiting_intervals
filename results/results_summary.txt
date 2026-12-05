@@ -112,10 +112,10 @@ Model comparison (ML; AIC counts only the parameters added to the null model)
 linear in interval -1471.72          1 2945.44  0.66
         I5 deciles -1471.96          9 2961.93 17.15
     I6 exponential -1470.39          2 2944.78  0.00
-     I7 hyperbolic -1470.42          2 2944.84  0.06
+      I7 Boltzmann -1470.39          3 2946.78  2.00
 I6: tau = 3409 s (56.8 min), 95% profile CI 1069 – inf s; full recharge vs D -> 0: +130.3% [+69.9, +212.3], p = 7.8e-08
-I7: K = 5266 s (87.8 min), 95% profile CI 800 – inf s; full recharge vs D -> 0: +277.3% [+132.3, +512.8], p = 8e-08
 I6: half of the maximum effect after tau ln 2 = 39.4 min (lower bound 12.3 min)
+I7: D0 = 135 s (2.2 min), width 1878 s, 95% profile CI of D0 nan – inf s; profile within 0.5 log-likelihood units of the maximum for D0 10 – 2224 s; share of the maximum effect reached at the longest interval 99%
 
 Model I5, adjusted interval deciles vs decile 1:
    1       0 –    30 s    +0.0% [+0.0, +0.0]

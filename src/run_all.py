@@ -1,17 +1,17 @@
 """Reproduce all tables and figures of the manuscript in one run.
 
 Reads data/apple_flower_visits.xlsx (sheet "apple") and writes to results/:
-    table2_pollinators.csv           Table 2  records and visit bouts per taxon
-    table3_previous_duration.csv     Table 3  Models D1-D3, Spearman, permutation test
-    table4_previous_interval.csv     Table 4  Models I1, I2, I4
-    table5_variance_components.csv   Table 5  random-effect variances, all models
-    figure1_model_I3_effects.csv     Figure 1 effects in Model I3
-    honeybee_interval_analysis.png   Figure 1 (right panel) + duration vs interval
+    table2_pollinators.csv           Table II  records and visit bouts per taxon
+    table3_previous_duration.csv     Table III Models D1-D3, Spearman, permutation test
+    table4_previous_interval.csv     Table IV  Models I1, I2, I4
+    table5_variance_components.csv   Table V   random-effect variances, all models
+    figure1_model_I3_effects.csv     Fig. 1   effects in Model I3
+    honeybee_interval_analysis.png   Fig. 1a-b
     honeybee_duration_analysis.png   previous vs current duration, permutation null
-    figure2_recharge.png             Figure 2 interval deciles (I5), recharge fits (I6, I7)
-    figure2_interval_deciles.csv     Figure 2A adjusted effect of each interval decile
-    recharge_model_comparison.csv    log-likelihood and AIC of the interval forms, tau and K
-    recharge_profile.csv             Figure 2B profile likelihoods of tau and K
+    figure2_recharge.png             Fig. 2   interval deciles (I5), recharge fits (I6, I7)
+    figure2_interval_deciles.csv     Fig. 2a  adjusted effect of each interval decile
+    recharge_model_comparison.csv    log-likelihood and AIC of the interval forms, tau and D0
+    recharge_profile.csv             Fig. 2b  profile likelihoods of tau (I6) and D0 (I7)
     results_summary.txt              full printed output
 
 Usage: python src/run_all.py [--data XLSX] [--sheet apple] [--outdir results]
